@@ -49,21 +49,35 @@ const barObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 document.querySelectorAll(".bar-fill").forEach(el => barObserver.observe(el));
 
-// Welcome video: show a placeholder if the video file is missing
+// Welcome video: show a placeholder only if the video file is missing
 (function () {
   const frame = document.querySelector(".video-frame");
   const video = frame && frame.querySelector("video");
   const source = video && video.querySelector("source");
   if (!frame || !video || !source) return;
+
   const showPlaceholder = () => frame.classList.add("no-video");
+  const hidePlaceholder = () => frame.classList.remove("no-video");
+  const checkOrientation = () => {
+    if (video.videoWidth && video.videoHeight) {
+      // Vertical video: use a narrower frame so it is not cropped or stretched
+      frame.classList.toggle("portrait", video.videoHeight > video.videoWidth);
+    }
+  };
+
   source.addEventListener("error", showPlaceholder);
   video.addEventListener("error", showPlaceholder);
-  // Hide the placeholder only once the video file is confirmed present
-  frame.classList.add("no-video");
-  video.addEventListener("loadedmetadata", () => {
-    frame.classList.remove("no-video");
-    // Vertical video: use a narrower frame so it is not cropped or stretched
-    frame.classList.toggle("portrait", video.videoHeight > video.videoWidth);
+  video.addEventListener("loadedmetadata", () => { hidePlaceholder(); checkOrientation(); });
+  video.addEventListener("loadeddata", () => { hidePlaceholder(); checkOrientation(); });
+  video.addEventListener("play", () => { hidePlaceholder(); checkOrientation(); });
+
+  // Some phones never load metadata until play is pressed, so rely on the
+  // browser's own state: only treat the file as missing if it has no source.
+  window.addEventListener("load", () => {
+    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE && video.readyState === 0) {
+      showPlaceholder();
+    }
+    checkOrientation();
   });
 })();
 
