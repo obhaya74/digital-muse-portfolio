@@ -175,3 +175,9 @@ footer { text-align: center; padding: 30px 5%; border-top: 1px solid var(--line)
   .nav nav a:nth-child(n+4) { display: none; }
   .section { padding: 70px 0; }
 }
+
+/* ADS */
+.ad-slot { width: min(1100px, 90%); margin: 0 auto; padding: 36px 0; text-align: center; }
+.ad-label { font-size: .65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.ad-slot img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); }
+.ad-slot a { display: inline-block; }
