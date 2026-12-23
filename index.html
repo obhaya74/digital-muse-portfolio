@@ -23,7 +23,9 @@
       <a href="#about">About</a>
       <a href="#numbers">Numbers</a>
       <a href="#platforms">Platforms</a>
-      <a href="#videos">Videos</a>
+      <a href="#news">News</a>
+      <a href="#digital">Digital</a>
+      <a href="#government">Government</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -229,17 +231,34 @@
     </div>
   </section>
 
-  <!-- AD: to make it clickable, wrap the <img> in <a href="YOUR-LINK" target="_blank" rel="noopener sponsored"> ... </a> -->
-  <div class="ad-slot ad-wide">
-    <p class="ad-label">Advertisement</p>
-    <img src="assets/ad3.jpeg" width="970" height="250" alt="Advertisement: Quaid-e-Azam 150th birth anniversary" loading="lazy">
-  </div>
-
-  <!-- FEATURED VIDEOS -->
-  <section class="section alt" id="videos">
+  <!-- LATEST NEWS -->
+  <section class="section alt" id="news">
     <div class="container">
-      <p class="eyebrow">Featured work</p>
-      <h2>Watch our content</h2>
+      <p class="eyebrow">Updates</p>
+      <h2>Latest news</h2>
+      <p class="muted">Announcements and updates from Digital Muse Creations.</p>
+
+      <div class="news-list">
+        <!-- ADD A NEWS ITEM: copy this block, paste it above the "empty" card, and edit the text.
+        <article class="news-item">
+          <time>23 December 2026</time>
+          <h3>Headline of the news item</h3>
+          <p>One or two sentences describing it.</p>
+        </article>
+        -->
+        <article class="news-item empty">
+          <h3>News updates coming soon</h3>
+          <p>Check back here for announcements.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL CAMPAIGNS -->
+  <section class="section" id="digital">
+    <div class="container">
+      <p class="eyebrow">Social media</p>
+      <h2>Digital campaigns</h2>
       <p class="muted">A selection of videos and posts from our accounts. Each opens on its original platform.</p>
 
       <div class="cards">
@@ -267,11 +286,51 @@
     </div>
   </section>
 
-  <!-- AD: to make it clickable, wrap the <img> in <a href="YOUR-LINK" target="_blank" rel="noopener sponsored"> ... </a> -->
-  <div class="ad-slot ad-box">
-    <p class="ad-label">Advertisement</p>
-    <img src="assets/ad1.jpeg" width="300" height="250" alt="Advertisement: Quaid-e-Azam 150th birth anniversary" loading="lazy">
-  </div>
+  <!-- FEATURED GOVERNMENT CAMPAIGNS -->
+  <section class="section alt" id="government">
+    <div class="container">
+      <p class="eyebrow">Featured work</p>
+      <h2>Featured government campaigns</h2>
+      <p class="muted">Government and public-awareness campaign creatives and video advertisements.</p>
+
+      <h3 class="chart-title">Campaign creatives</h3>
+      <div class="camp-images">
+        <figure class="camp-img camp-wide">
+          <img src="assets/promo-wide.jpg" width="970" height="250" alt="Campaign creative: Quaid-e-Azam 150th birth anniversary, wide banner" loading="lazy">
+        </figure>
+        <figure class="camp-img">
+          <img src="assets/promo-box.jpg" width="300" height="250" alt="Campaign creative: Quaid-e-Azam 150th birth anniversary, square" loading="lazy">
+        </figure>
+        <figure class="camp-img">
+          <img src="assets/promo-strip.jpg" width="320" height="100" alt="Campaign creative: Quaid-e-Azam 150th birth anniversary, strip" loading="lazy">
+        </figure>
+      </div>
+
+      <h3 class="chart-title">Video advertisements <span class="chart-sub">18 seconds each</span></h3>
+      <!-- Put adv1.mp4, adv2.mp4 and adv3.mp4 in the assets/ folder.
+           Change the title text under each video if you like. -->
+      <div class="camp-videos">
+        <figure class="camp-video">
+          <video controls playsinline preload="metadata">
+            <source src="assets/adv1.mp4" type="video/mp4">
+          </video>
+          <figcaption>Video advertisement 1</figcaption>
+        </figure>
+        <figure class="camp-video">
+          <video controls playsinline preload="metadata">
+            <source src="assets/adv2.mp4" type="video/mp4">
+          </video>
+          <figcaption>Video advertisement 2</figcaption>
+        </figure>
+        <figure class="camp-video">
+          <video controls playsinline preload="metadata">
+            <source src="assets/adv3.mp4" type="video/mp4">
+          </video>
+          <figcaption>Video advertisement 3</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <!-- SERVICES -->
   <section class="section" id="services">
@@ -288,12 +347,6 @@
       </div>
     </div>
   </section>
-
-  <!-- AD: to make it clickable, wrap the <img> in <a href="YOUR-LINK" target="_blank" rel="noopener sponsored"> ... </a> -->
-  <div class="ad-slot ad-small">
-    <p class="ad-label">Advertisement</p>
-    <img src="assets/ad2.jpeg" width="320" height="100" alt="Advertisement: Quaid-e-Azam 150th birth anniversary" loading="lazy">
-  </div>
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
