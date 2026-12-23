@@ -176,8 +176,24 @@ footer { text-align: center; padding: 30px 5%; border-top: 1px solid var(--line)
   .section { padding: 70px 0; }
 }
 
-/* ADS */
-.ad-slot { width: min(1100px, 90%); margin: 0 auto; padding: 36px 0; text-align: center; }
-.ad-label { font-size: .65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.ad-slot img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); }
-.ad-slot a { display: inline-block; }
+/* NEWS */
+.news-list { display: grid; gap: 16px; margin-top: 36px; max-width: 760px; }
+.news-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; padding: 22px 24px; }
+.news-item time { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.news-item h3 { font-size: 1.25rem; margin: 4px 0 6px; }
+.news-item p { color: var(--muted); font-size: .92rem; }
+.news-item.empty { border-style: dashed; opacity: .75; }
+
+/* GOVERNMENT CAMPAIGNS */
+.chart-sub { font-family: var(--sans); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-left: 8px; }
+.camp-images { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; margin: 22px 0 54px; }
+.camp-img { margin: 0; max-width: 100%; }
+.camp-img img { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(0,0,0,.4); }
+.camp-wide { flex-basis: 100%; text-align: center; }
+.camp-wide img { margin: 0 auto; }
+.camp-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 22px; }
+.camp-video { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.camp-video video { display: block; width: 100%; height: auto; max-height: 70vh; min-height: 160px; object-fit: contain; background: #000; }
+.camp-video figcaption { padding: 12px 16px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.camp-video.missing video { display: none; }
+.camp-video.missing::before { content: "Video coming soon"; display: grid; place-items: center; min-height: 180px; color: var(--muted); font-size: .9rem; }
