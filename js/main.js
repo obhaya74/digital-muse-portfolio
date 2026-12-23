@@ -81,6 +81,18 @@ document.querySelectorAll(".bar-fill").forEach(el => barObserver.observe(el));
   });
 })();
 
+// Campaign videos: show "coming soon" only if the file is missing
+document.querySelectorAll(".camp-video").forEach(fig => {
+  const vid = fig.querySelector("video");
+  const src = fig.querySelector("source");
+  const mark = () => fig.classList.add("missing");
+  if (src) src.addEventListener("error", mark);
+  if (vid) vid.addEventListener("error", mark);
+  window.addEventListener("load", () => {
+    if (vid && vid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE && vid.readyState === 0) mark();
+  });
+});
+
 // Pending cards should not navigate anywhere
 document.querySelectorAll(".card.pending").forEach(card => {
   card.addEventListener("click", ev => ev.preventDefault());
